@@ -1,0 +1,159 @@
+@font-face {
+  font-family: 'Roboto';
+  src: url('/src/assets/fonts/Roboto/Roboto-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/src/assets/fonts/Roboto/Roboto-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Roboto', Arial, Helvetica, sans-serif;
+  background-color: #f4f7fa; /* Fondo sutil y limpio */
+}
+
+.component {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 0px;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* Sombra suave para una sensación de profundidad */
+}
+
+h1 {
+  text-align: center;
+  font-size: 16px;
+  color: #2e3a59; /* Color oscuro profesional para el título */
+  margin: 10;
+  line-height: 2;
+}
+
+.div-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: none;
+}
+
+label {
+  width: 140px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #5a5a5a; /* Gris suave para los labels */
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
+  flex-grow: 1;
+  padding: 6px;
+  border: 1px solid #ddd; /* Borde suave para inputs */
+  border-radius: 4px;
+  font-size: 10px;
+  background-color: #f9f9f9; /* Fondo claro para inputs */
+  color: #333; /* Texto oscuro para mejorar la legibilidad */
+}
+
+textarea {
+  resize: none;
+  height: 100px;
+}
+
+button {
+  padding: 10px 15px;
+  background-color: #e8212a; /* Manteniendo el rojo profesional */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.copy-button {
+  position: absolute;
+  right: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 10px;
+  padding: 5px;
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+.copy-button:hover {
+  color: #e8212a;
+}
+
+.textarea-container {
+  position: relative;
+  width: 100%;
+}
+
+.textarea-container textarea {
+  width: 100%;
+}
+
+.button-container {
+  text-align: center;
+}
+
+.button-action {
+  padding: 8px 40px;
+  font-size: 10px;
+  border-radius: 5px;
+  background-color: #e8212a;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-action:hover {
+  background-color: #c61c22;
+}
+
+@media (max-width: 600px) {
+  .component {
+    max-width: 90%;
+    padding: 15px;
+  }
+
+  .form-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  label {
+    text-align: left;
+    width: 100%;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+  }
+}

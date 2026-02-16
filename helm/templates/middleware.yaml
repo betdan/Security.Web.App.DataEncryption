@@ -1,0 +1,17 @@
+{{- if .Values.ingress.enabled -}}
+{{- $namespace := .Values.namespace -}}
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: {{include "helm.fullname" . }}-stripprefix
+  namespace: {{  $namespace }}
+spec:
+  {{- range .Values.ingress.hosts }}
+  stripPrefix:
+    {{- range .paths }}
+    prefixes:
+      - /{{ $namespace }}{{ .path }}
+    {{- end }}  
+    forceSlash: false
+  {{- end }}
+{{- end }}

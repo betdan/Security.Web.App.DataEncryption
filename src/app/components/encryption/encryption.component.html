@@ -1,0 +1,67 @@
+<div class="component">
+    <h1>Cifrado/Descifrado AES256</h1>
+
+    <form class="div-container">
+        <!-- Campo de Clave de Cifrado -->
+        <fieldset class="form-group">
+            <label for="key">Clave de Cifrado (32 bytes):</label>
+            <input id="key" name="key" [(ngModel)]="keyInput" type="text" placeholder="Ingresa la clave de 32 bytes" maxlength="32"
+                (click)="selectAllText($event)">
+            <button type="button" (click)="generateKeyCrypt()"><i class="fas fa-signature"></i>  Generar</button>
+        </fieldset>
+
+        <!-- Campo de IV -->
+        <fieldset class="form-group">
+            <label for="iv">Llave IV (16 bytes):</label>
+            <input id="iv" name="iv" [(ngModel)]="ivInput" type="text" placeholder="Ingresa el IV de 16 bytes" maxlength="16"
+                (click)="selectAllText($event)">
+            <button type="button" (click)="generateIvCrypt()"><i class="fas fa-signature"></i>  Generar</button>
+        </fieldset>
+
+        <!-- Campo de Texto Plano -->
+        <fieldset class="form-group">
+            <label for="plainText">Texto Plano:</label>
+            <div class="input-group">
+                <input id="plainText" name="plainText" [(ngModel)]="plainText"
+                    [type]="isPassword ? 'password' : 'text'">
+                <button type="button" (click)="togglePassword()" class="copy-button">
+                    <i [ngClass]="isPassword ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
+                </button>
+            </div>
+        </fieldset>
+
+        <!-- Botón de Cifrado -->
+        <div class="button-container">
+            <button type="button" class="button-action" (click)="encrypt()"><i class="fas fa-lock"></i>  Encriptar</button>
+        </div>
+
+        <!-- Campo de Texto Cifrado -->
+        <fieldset class="form-group">
+            <label for="encryptedText">Texto Encriptado:</label>
+            <div class="textarea-container">
+                <textarea id="encryptedText" name="encryptedText" [(ngModel)]="encryptedText"
+                    (click)="selectAllText($event)"></textarea>
+                <button type="button" (click)="copyToClipboard(encryptedText)" class="copy-button">
+                    <i class="fas fa-copy"></i>
+                </button>
+            </div>
+        </fieldset>
+
+        <!-- Botón de Descifrado -->
+        <div class="button-container">
+            <button type="button" class="button-action" (click)="decrypt()"><i class="fas fa-unlock"></i>  Descifrar</button>
+        </div>
+
+        <!-- Campo de Texto Descifrado -->
+        <fieldset class="form-group">
+            <label for="decryptedText">Texto Descifrado:</label>
+            <div class="textarea-container">
+                <textarea id="decryptedText" name="decryptedText" [(ngModel)]="decryptedText"
+                    (click)="selectAllText($event)"></textarea>
+                <button type="button" (click)="copyToClipboard(decryptedText)" class="copy-button">
+                    <i class="fas fa-copy"></i>
+                </button>
+            </div>
+        </fieldset>
+    </form>
+</div>

@@ -1,0 +1,12 @@
+{{- if .Values.configMap.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: {{ include "helm.fullname" . }}
+    namespace: {{ .Release.Namespace }}
+data:
+    {{- $root := . }}
+    {{- range $key, $value := .Values.configMap.values }}
+    {{ $key }}: {{ $value | quote }}
+    {{- end }}
+{{- end}}

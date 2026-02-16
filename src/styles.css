@@ -1,0 +1,46 @@
+html, body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  margin: 0;
+  padding: 0;
+}
+
+div.principal {
+  margin-top: 0;
+  background-image: url("assets/images/home-davivienda.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100%;
+}
+
+.logo-container {
+  background-color: #e8212a;
+  text-align: left;
+  padding: 15px;
+}
+
+.logo-container img {
+  max-width: 100%;
+  height: auto;
+  padding: 0;
+}
+
+.principal {
+  margin: 0;
+  padding: 0;
+}
+
+.component {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  margin: 0;
+  padding: 0;
+  font-size: 24px;
+  line-height: 4;
+  text-align: center;
+}
